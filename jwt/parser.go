@@ -54,7 +54,7 @@ type ParserOpts struct {
 	LoggerProvider func(ctx context.Context) log.FieldLogger
 
 	// ClaimsTemplate is a template for claims object.
-	// It usually used for the custom claims object that implements Claims interface.
+	// It is usually used for the custom claims object that implements Claims interface.
 	// If it's not specified, DefaultClaims will be used.
 	ClaimsTemplate Claims
 
@@ -68,7 +68,7 @@ type ParserOpts struct {
 // For example, it could be analyzed and then added to the list by calling AddTrustedIssuerURL method.
 type TrustedIssNotFoundFallback func(ctx context.Context, p *Parser, iss string) (issURL string, issFound bool)
 
-// Parser is an object for parsing, validation and verification JWT.
+// Parser is an object for parsing, validation and verification of JWT.
 type Parser struct {
 	parser               *jwtgo.Parser
 	claimsTemplate       Claims

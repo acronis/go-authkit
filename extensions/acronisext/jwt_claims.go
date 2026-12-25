@@ -44,7 +44,7 @@ type JWTClaims struct {
 	// Contains empty string if the token was issued for a regular user.
 	ClientID string `json:"client_id,omitempty"`
 
-	// OwnerTenantUUID is the UUID of the tenant that own the API client that requested the token.
+	// OwnerTenantUUID is the UUID of the tenant that owns the API client that requested the token.
 	// Contains empty string if the token was issued for a regular user.
 	OwnerTenantUUID string `json:"owner_tuid,omitempty"`
 
