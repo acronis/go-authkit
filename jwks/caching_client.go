@@ -82,7 +82,7 @@ func NewCachingClientWithOpts(opts CachingClientOpts) *CachingClient {
 // GetRSAPublicKey searches JWK with passed key ID in JWKS and returns decoded RSA public key for it.
 // The last one can be used for verifying JWT signature. Obtained JWKS is cached.
 // If passed issuer URL or key ID is not found in the cache, JWKS will be fetched again,
-// but not more than once in a some (configurable) period of time.
+// but not more than once in some (configurable) period of time.
 func (cc *CachingClient) GetRSAPublicKey(ctx context.Context, issuerURL, keyID string) (interface{}, error) {
 	pubKey, found, needInvalidate := cc.getPubKeyFromCache(issuerURL, keyID)
 	if found {
